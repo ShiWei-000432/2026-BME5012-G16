@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主动视觉搜索 V3.0</title>
+<style>
+body{background:#eef2ef;color:#18342f;font:16px system-ui;margin:4vw auto;padding:0 20px;max-width:900px}main{display:flex;flex-wrap:wrap;gap:28px}section{flex:1;min-width:280px}figure{margin:0;position:relative;width:min(360px,100%);aspect-ratio:3/4;background:#182722;border-radius:16px;overflow:hidden}img{width:100%}figure:after{content:"";position:absolute;inset:27.5% 33.333% 22.5%;border:2px solid #59ffd3;box-shadow:0 0 0 300px #0002}button{background:white;color:#16332e;font:inherit;cursor:pointer;padding:10px 14px;border:1px solid #bfccc6;border-radius:10px;margin:4px 2px}button.primary{background:#126953;color:white}button:disabled{opacity:.45}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}b{background:#fff;padding:11px;text-align:center;border-radius:8px;flex:1}small,p{color:#50655f;line-height:1.7}#msg{color:#a04a12}h2{font-size:20px}
+</style>
+<small>OV7725　/　STM32H750　·　SG90</small><h1>主动视觉搜索 V3.0</h1>
+<main><div><figure><img id="v"><span hidden id="box" style="position:absolute;box-sizing:border-box;border:3px solid orange;z-index:2"></span></figure><p id="info">等待图像</p></div><section>
+<h2 id="status">连接开发板中</h2>
+<p>将目标放在绿色框内，杯身对齐中线。橙框显示候选，蓝框表示匹配通过。记住后将它移到附近，保持距离和朝向相近，再选择搜索方式。</p>
+<button data-c="T" class="primary">重新记住杯子</button><button data-c="A">追加样本</button><button data-c="H">回到 90°</button>
+<h2>开始一轮搜索</h2>
+<button data-c="3" class="primary">搜索并跟踪</button><button data-c="2">固定扫描</button><button data-c="1">随机搜索</button><button data-c="X">停止跟踪</button>
+<p id="msg"></p><h2>各角度观察次数</h2><div id="grid"></div><p id="detail"></p>
+<p>角度为控制指令，无机械反馈。匹配分数不是概率。丢失三帧自动重搜，最多三轮各 15 步，断电后需重新记住目标。停止指令在下一次有效采集时处理。</p>
+<button id="snap">拍摄原图</button><br><img id="photo" style="width:240px">
+</section></main>
+<script>
+const el=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-c]')];
+async function post(path){let r=await fetch(path,{method:'POST',headers:{'X-Camera':'snapshot'}});if(!r.ok)throw Error();return r}
+buttons.forEach(b=>b.onclick=async()=>{try{await post('/cmd/'+b.dataset.c);el('msg').textContent='已发送，等待开发板更新'}catch{el('msg').textContent='发送失败，请检查连接'}})
+el('snap').onclick=async function(){this.disabled=true;try{let p=el('photo');let r=await post('/photo');if(p.src)URL.revokeObjectURL(p.src);p.src=URL.createObjectURL(await r.blob())}catch{el('msg').textContent='原图读取失败，请检查 ST-Link'}finally{this.disabled=false}}
+let last=-1;
+async function tick(){try{
+let s=await(await fetch('/api/state')).json(),a=s.active;
+if(!a||s.status!=='在线')throw Error();
+let [i,m,n,t,r,q,j,x,y,w,ncc,color,edge,best,where,...tail]=a; const counts=tail.slice(0,9),[angle,next,tracking,miss,round,hold]=a.slice(24);
+buttons.forEach(b=>b.disabled=/[123]/.test(b.dataset.c)&&(!t||!!m));
+if(last!==s.frames){last=s.frames;el('v').src='/frame.png?f='+last;el('msg').textContent=''}
+el('status').textContent=m?['','随机搜索','固定扫描','记忆搜索'][m]+'中':[t?'已就绪':'等待示范','已记住目标','模板匹配达标，保持位置','本轮未确认目标','对比度过低，请重新示范','已存满三份样本'][r];
+if(m===3)el('status').textContent=({6:'正在居中',7:'居中跟踪',8:'暂时丢失 · '+miss+'/3',9:'重新搜索 · 第 '+(round+1)+' 轮'})[r]||'主动搜索中';
+if(r===10)el('status').textContent='已到转动边界';
+el('info').textContent='采集时指令 '+(angle)+'°　·　'+s.fps.toFixed(1)+' 帧/秒';
+el('detail').textContent=(tracking?'跟踪中':'第 '+n+' / 15 步')+'　·　匹配 '+(t?q:'—')+'　·　指令角度 '+(next)+'°';
+el('detail').textContent+=' · 样本 '+t+'/3 · 亮度相关 '+ncc+' · 颜色 '+color+' · 边缘 '+edge+' · 本轮最高 '+best+' 分（'+(70+5*where)+'°）';
+const box=el('box');box.hidden=!t||q<45||!w;
+Object.assign(box.style,{left:x/60*100+'%',top:y/80*100+'%',width:w/60*100+'%',height:2*w/80*100+'%',borderColor:(tracking||r===2)&&r!==8&&q>=56&&ncc>=55&&color>=40?'#308bff':'#ffac30'});
+el('grid').innerHTML=counts.map((v,k)=>'<b style="background:'+(k===i?'#98e8cd':'white')+'">'+(70+5*k)+'°<br>'+v+'</b>').join('');
+}catch{el('status').textContent='等待开发板数据';buttons.forEach(b=>b.disabled=true)}}
+tick();setInterval(tick,350)
+</script></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CupTrack BLE</title>
+<style>body{font:18px system-ui;background:#eef4f2;color:#153d3b;max-width:620px;margin:10vh auto;padding:16px}button{font:inherit;background:#126452;color:white;border:0;border-radius:10px;padding:12px;margin:5px}button:disabled{opacity:.4}</style>
+<h1>CupTrack 蓝牙控制</h1>
+<p>请使用支持 Web Bluetooth 的 Chrome 或 Edge。连接后可读取状态。在热点控制页启用 BLE 后，附近设备有 60 秒控制时间。</p>
+<button id="connect">选择 XIAO</button><p id="state">尚未连接</p>
+<button disabled data-c="T">记住</button><button disabled data-c="A">追加</button><button disabled data-c="3">搜索跟踪</button><button disabled data-c="X">停止</button><button disabled data-c="H">回中</button>
+<script>
+let cmd;const info=document.querySelector('#state'),buttons=document.querySelectorAll('[data-c]');
+const uuid=n=>'ac18000'+n+'-4f53-4323-a5bf-ba1501010101';
+function show(value){
+ const raw=new TextDecoder().decode(value),m=raw.match(/^A(\d+) S(\d+) R(\d+) B(\d)$/);
+ info.textContent=m?'角度 '+Number(m[1])+'° · 得分 '+Number(m[2])+' · 状态 '+Number(m[3])+(m[4]==='1'?' · 可控制':' · 只读'):raw;
+ buttons.forEach(b=>b.disabled=!m||m[4]!=='1')
+}
+document.querySelector('#connect').onclick=async()=>{try{
+ const d=await navigator.bluetooth.requestDevice({filters:[{services:[uuid(0)]}]});
+ d.addEventListener('gattserverdisconnected',()=>show(new TextEncoder().encode('蓝牙已断开')));
+ const gatt=await d.gatt.connect(),s=await gatt.getPrimaryService(uuid(0));
+ const rx=await s.getCharacteristic(uuid(1));cmd=await s.getCharacteristic(uuid(2));
+ rx.addEventListener('characteristicvaluechanged',e=>show(e.target.value));await rx.startNotifications();show(await rx.readValue());
+}catch(e){info.textContent=e.message}};
+buttons.forEach(b=>b.onclick=async()=>{try{await cmd.writeValueWithResponse(new TextEncoder().encode(b.dataset.c))}catch(e){info.textContent=e.message}})
+</script></html>
