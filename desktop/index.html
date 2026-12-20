@@ -1,9 +1,10 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>主动视觉搜索 V3.0</title>
+<title>主动视觉搜索 V4.7.2</title>
 <style>
 body{background:#eef2ef;color:#18342f;font:16px system-ui;margin:4vw auto;padding:0 20px;max-width:900px}main{display:flex;flex-wrap:wrap;gap:28px}section{flex:1;min-width:280px}figure{margin:0;position:relative;width:min(360px,100%);aspect-ratio:3/4;background:#182722;border-radius:16px;overflow:hidden}img{width:100%}figure:after{content:"";position:absolute;inset:27.5% 33.333% 22.5%;border:2px solid #59ffd3;box-shadow:0 0 0 300px #0002}button{background:white;color:#16332e;font:inherit;cursor:pointer;padding:10px 14px;border:1px solid #bfccc6;border-radius:10px;margin:4px 2px}button.primary{background:#126953;color:white}button:disabled{opacity:.45}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}b{background:#fff;padding:11px;text-align:center;border-radius:8px;flex:1}small,p{color:#50655f;line-height:1.7}#msg{color:#a04a12}h2{font-size:20px}
+h1{font-family:system-ui,sans-serif}
 </style>
-<small>OV7725　/　STM32H750　·　SG90</small><h1>主动视觉搜索 V3.0</h1>
+<small>2026-BME5012-G16</small><h1>主动视觉搜索 V4.7.2</h1>
 <main><div><figure><img id="v"><span hidden id="box" style="position:absolute;box-sizing:border-box;border:3px solid orange;z-index:2"></span></figure><p id="info">等待图像</p></div><section>
 <h2 id="status">连接开发板中</h2>
 <p>将目标放在绿色框内，杯身对齐中线。橙框显示候选，蓝框表示匹配通过。记住后将它移到附近，保持距离和朝向相近，再选择搜索方式。</p>
@@ -11,7 +12,6 @@ body{background:#eef2ef;color:#18342f;font:16px system-ui;margin:4vw auto;paddin
 <h2>开始一轮搜索</h2>
 <button data-c="3" class="primary">搜索并跟踪</button><button data-c="2">固定扫描</button><button data-c="1">随机搜索</button><button data-c="X">停止跟踪</button>
 <p id="msg"></p><h2>各角度观察次数</h2><div id="grid"></div><p id="detail"></p>
-<p>角度为控制指令，无机械反馈。匹配分数不是概率。丢失三帧自动重搜，最多三轮各 15 步，断电后需重新记住目标。停止指令在下一次有效采集时处理。</p>
 <button id="snap">拍摄原图</button><br><img id="photo" style="width:240px">
 </section></main>
 <script>
