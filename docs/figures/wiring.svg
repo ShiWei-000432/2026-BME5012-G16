@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 735" width="1200" height="735" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>模块接线原理图</title><desc>两板独立 USB 供电，串口交叉连接。只标注本机已确认的接口。</desc>
+<marker id="a00796F" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8Z" fill="#00796F"/></marker>
+<marker id="a2459AA" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8Z" fill="#2459AA"/></marker>
+<marker id="aA84A11" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8Z" fill="#A84A11"/></marker>
+<marker id="a456072" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 L0 8Z" fill="#456072"/></marker>
+<rect x="0" y="0" width="1200" height="735" rx="0" fill="#F4F8FA" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1200" height="92" rx="0" fill="#112F41" stroke="none" stroke-width="2"/>
+<text x="35" y="57" font-size="33" text-anchor="start" font-weight="700" fill="white">模块接线原理图</text>
+<text x="1165" y="55" font-size="20" text-anchor="end" font-weight="700" fill="#88E8D2">BME5012   /   G16      +      01</text>
+<rect x="30" y="196" width="238" height="229" rx="12" fill="white" stroke="#D4E1E6" stroke-width="2"/>
+<text x="50" y="234" font-size="24" text-anchor="start" font-weight="700" fill="#112F41">OV7725</text>
+<path d="M31 253h236" stroke="#D4E1E6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="411" y="196" width="354" height="397" rx="12" fill="white" stroke="#D4E1E6" stroke-width="2"/>
+<text x="431" y="234" font-size="24" text-anchor="start" font-weight="700" fill="#112F41">STM32H750</text>
+<path d="M412 253h352" stroke="#D4E1E6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="906" y="196" width="264" height="288" rx="12" fill="white" stroke="#D4E1E6" stroke-width="2"/>
+<text x="926" y="234" font-size="24" text-anchor="start" font-weight="700" fill="#112F41">XIAO ESP32-S3</text>
+<path d="M907 253h262" stroke="#D4E1E6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="none"/>
+<rect x="30" y="456" width="238" height="137" rx="12" fill="white" stroke="#D4E1E6" stroke-width="2"/>
+<text x="50" y="494" font-size="24" text-anchor="start" font-weight="700" fill="#112F41">SG90</text>
+<path d="M31 513h236" stroke="#D4E1E6" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="585" y="139" font-size="22" text-anchor="middle" font-weight="600" fill="#A84A11">USB 供电 · 主控</text>
+<path d="M585 153V194" stroke="#A84A11" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#aA84A11)"/>
+<text x="1035" y="139" font-size="22" text-anchor="middle" font-weight="600" fill="#A84A11">USB-C 供电 · 无线板</text>
+<path d="M1035 153V194" stroke="#A84A11" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#aA84A11)"/>
+<text x="255" y="298" font-size="21" text-anchor="end" font-weight="600" fill="#2459AA">SIOC</text>
+<text x="424" y="298" font-size="21" text-anchor="start" font-weight="600" fill="#2459AA">PB8</text>
+<path d="M268 291H411" stroke="#2459AA" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="none" marker-start="url(#a2459AA)"/>
+<text x="255" y="344" font-size="21" text-anchor="end" font-weight="600" fill="#2459AA">SIOD</text>
+<text x="424" y="344" font-size="21" text-anchor="start" font-weight="600" fill="#2459AA">PB9</text>
+<path d="M268 337H411" stroke="#2459AA" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="none" marker-start="url(#a2459AA)" marker-end="url(#a2459AA)"/>
+<text x="255" y="393" font-size="21" text-anchor="end" font-weight="600" fill="#00796F">像素与时序</text>
+<text x="424" y="393" font-size="21" text-anchor="start" font-weight="600" fill="#00796F">DCMI ¹</text>
+<path d="M268 386H411" stroke="#00796F" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a00796F)"/>
+<text x="255" y="558" font-size="21" text-anchor="end" font-weight="600" fill="#2459AA">信号线</text>
+<text x="424" y="558" font-size="21" text-anchor="start" font-weight="600" fill="#2459AA">PA0 / TIM2</text>
+<path d="M268 551H411" stroke="#2459AA" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="none" marker-start="url(#a2459AA)"/>
+<text x="752" y="298" font-size="21" text-anchor="end" font-weight="600" fill="#00796F">PD8 · TX</text>
+<text x="919" y="298" font-size="21" text-anchor="start" font-weight="600" fill="#00796F">D4 / GPIO5 · RX</text>
+<path d="M765 291H906" stroke="#00796F" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a00796F)"/>
+<text x="752" y="344" font-size="21" text-anchor="end" font-weight="600" fill="#2459AA">PD9 · RX</text>
+<text x="919" y="344" font-size="21" text-anchor="start" font-weight="600" fill="#2459AA">D5 / GPIO6 · TX</text>
+<path d="M765 337H906" stroke="#2459AA" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="none" marker-start="url(#a2459AA)"/>
+<text x="752" y="393" font-size="21" text-anchor="end" font-weight="600" fill="#456072">GND</text>
+<text x="919" y="393" font-size="21" text-anchor="start" font-weight="600" fill="#456072">GND</text>
+<path d="M765 386H906" stroke="#456072" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="1038" y="450" font-size="20" text-anchor="middle" font-weight="500" fill="#456072">UART   1 Mbps</text>
+<path d="M836 386v28m-16 0h32m-26 7h20m-15 7h10" stroke="#456072" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="none"/>
+<text x="427" y="452" font-size="20" text-anchor="start" font-weight="500" fill="#456072">USART3 连接无线板</text>
+<text x="427" y="488" font-size="20" text-anchor="start" font-weight="500" fill="#456072">TIM2 输出舵机控制脉冲</text>
+<path d="M912 525h50" stroke="#00796F" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a00796F)"/>
+<text x="986" y="532" font-size="21" text-anchor="start" font-weight="500" fill="#00796F">图像 / 状态</text>
+<path d="M912 570h50" stroke="#2459AA" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="none" marker-end="url(#a2459AA)"/>
+<text x="986" y="577" font-size="21" text-anchor="start" font-weight="500" fill="#2459AA">控制 / 配置</text>
+<text x="32" y="641" font-size="21" text-anchor="start" font-weight="500" fill="#456072">¹ 摄像头 D0–D7、同步与时钟沿用原底板，未逐针核验。图中省略模块供电细节。</text>
+<text x="32" y="684" font-size="21" text-anchor="start" font-weight="500" fill="#A84A11">两板各用 USB 供电，保留共地，不跨接 5V 与 VUSB。舵机电源须满足负载要求并与主控共地。</text>
+</svg>
