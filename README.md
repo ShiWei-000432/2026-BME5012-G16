@@ -4,7 +4,7 @@
 
 这就是**主动视觉搜索**。普通固定摄像头只能观察眼前的区域，这套装置还能根据刚才看到的画面，决定下一次往哪里看。
 
-**[开发中遇到的问题](#开发中遇到的问题)　·　[看 49.5 秒实测视频](https://github.com/ShiWei-000432/2026-BME5012-G16/blob/main/Mode-A/Mode-A.mp4)　·　[读接线和原理说明](https://github.com/ShiWei-000432/2026-BME5012-G16/tree/main/Mode-A)　·　[查看逐帧数据](https://github.com/ShiWei-000432/2026-BME5012-G16/blob/main/Mode-A/telemetry.csv)**
+**[项目目录](#项目目录)　·　[开发中遇到的问题](#开发中遇到的问题)　·　[看 49.5 秒实测视频](https://github.com/ShiWei-000432/2026-BME5012-G16/blob/main/Mode-A/Mode-A.mp4)　·　[读接线和原理说明](https://github.com/ShiWei-000432/2026-BME5012-G16/tree/main/Mode-A)　·　[查看逐帧数据](https://github.com/ShiWei-000432/2026-BME5012-G16/blob/main/Mode-A/telemetry.csv)**
 
 > 第一次看视频，可以从 **00:21** 看摄像头跟随杯子转动，再从 **00:30** 看跟丢后重新搜索。视频拍的是摄像头看到的画面，右侧显示设备当时的判断。
 
@@ -101,6 +101,41 @@
 
 这次重搜一直没稳定锁定，最后由操作员回中。演示时可以先让杯子每次移动半个杯身，尽量保持距离和朝向，再逐步加快。要复查这次失锁，可在 [实验记录](https://github.com/ShiWei-000432/2026-BME5012-G16/blob/main/Mode-A/telemetry.csv) 中找到第 10932～10934 帧。
 </details>
+
+## 项目目录
+
+想看演示，先打开 `Mode-A/Mode-A.mp4`。想了解实现，先读 `docs/design.md`，再对照两块板的源码。下面只列出结项版的主要文件。
+
+```text
+2026-BME5012-G16/
+├── README.md                     项目介绍和快速上手
+├── docs/
+│   ├── design.md                 硬件与软件图解
+│   ├── render_figures.py         生成图纸和实测曲线
+│   └── figures/
+│       ├── wiring.svg            模块接线原理图
+│       ├── architecture.svg      软件架构与控制闭环
+│       ├── tracking.svg          舵机角度指令曲线
+│       ├── 10907.png             水杯偏左
+│       ├── 10911.png             水杯居中
+│       └── 10935.png             失锁后重搜
+└── Mode-A/
+    ├── README.md                 操作、排障和实验说明
+    ├── Mode-A.mp4                49.5 秒实测录像
+    ├── telemetry.csv             逐帧状态和角度指令
+    ├── SHA256SUMS                文件校验清单
+    ├── stm32/base.bin            构建底包
+    ├── v463/stm32/               STM32 视觉与舵机控制
+    │   ├── stream.c              图像处理和搜索入口
+    │   └── preview.bin           STM32 结项固件
+    ├── v462/                     XIAO 无线通信
+    │   ├── radio/radio.ino       热点和网页服务入口
+    │   └── verified/radio.ino.bin  XIAO 应用固件
+    ├── record.py                 记录画面和状态
+    ├── movie.py                  生成演示视频
+    ├── measure.py                统计严重彩条
+    └── export.py                 导出实验数据
+```
 
 ## 去哪里找资料？
 
