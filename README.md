@@ -132,7 +132,9 @@ flowchart LR
 
 ## Rev 1.0 扩展板
 
-[打开硬件设计目录](Hardware/G16-Active-Vision-Rev1/) · [原理图](Hardware/G16-Active-Vision-Rev1/Schematic.png) · [元件与引脚表](Hardware/G16-Active-Vision-Rev1/BOM.csv)
+[打开硬件设计目录](Hardware/G16-Active-Vision-Rev1/) · [高清原理图](Hardware/G16-Active-Vision-Rev1/Schematic.png) · [原理图源文件](Hardware/G16-Active-Vision-Rev1/EasyEDA/sch/Schematic1/P1.esch2) · [元件与引脚表](Hardware/G16-Active-Vision-Rev1/BOM.csv)
+
+[![G16 主动视觉扩展板原理图](Hardware/G16-Active-Vision-Rev1/Schematic.png)](Hardware/G16-Active-Vision-Rev1/Schematic.png)
 
 ![G16 扩展板布线顶视图](Hardware/G16-Active-Vision-Rev1/Layout.png)
 
