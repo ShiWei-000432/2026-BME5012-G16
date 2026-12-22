@@ -136,6 +136,16 @@ flowchart LR
 
 [![G16 主动视觉扩展板原理图](Hardware/G16-Active-Vision-Rev1/Schematic.png)](Hardware/G16-Active-Vision-Rev1/Schematic.png)
 
+### PCB 三维视图
+
+| 正面 | 背面 |
+| :---: | :---: |
+| [![G16 扩展板正面](Hardware/G16-Active-Vision-Rev1/PCB-3D-Front.jpg)](Hardware/G16-Active-Vision-Rev1/PCB-3D-Front.jpg) | [![G16 扩展板背面](Hardware/G16-Active-Vision-Rev1/PCB-3D-Back.jpg)](Hardware/G16-Active-Vision-Rev1/PCB-3D-Back.jpg) |
+
+点击图片可查看大图。模型由嘉立创 EDA 导出，使用 Blender 渲染。H750、VOICE、ToF 和 OLED 四处仅显示焊盘，装配时使用 1×4 排针。
+
+### PCB 布线
+
 ![G16 扩展板布线顶视图](Hardware/G16-Active-Vision-Rev1/Layout.png)
 
 扩展板尺寸为 **80 × 60 mm**，顶层和底层走线，两个内层铺地。板上预留了双轴舵机、语音、测距和显示接口。
